@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- navbar -->
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Student MS</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html" class="active"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+        <a href="add_student.html"><i class="fa-solid fa-user-plus"></i> <span>Add Student</span></a>
+        <a href="students.html"><i class="fa-solid fa-users"></i> <span>Students</span></a>
+        <a href="reports.html"><i class="fa-solid fa-chart-bar"></i> <span>Reports</span></a>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+
+    <!-- heading -->
+    <div class="page-heading">
+        <h2><i class="fa-solid fa-house"></i> Dashboard</h2>
+        <p>Welcome back! Here is an overview of all students.</p>
+    </div>
+
+    <!-- stat boxes -->
+    <div class="stats-grid">
+        <div class="stat-box blue">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-info">
+                <p>Total Students</p>
+                <h3 id="statTotal">0</h3>
+            </div>
+        </div>
+        <div class="stat-box green">
+            <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="stat-info">
+                <p>Active</p>
+                <h3 id="statActive">0</h3>
+            </div>
+        </div>
+        <div class="stat-box orange">
+            <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <div class="stat-info">
+                <p>Average Marks</p>
+                <h3 id="statAvg">0</h3>
+            </div>
+        </div>
+        <div class="stat-box red">
+            <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="stat-info">
+                <p>Failed Students</p>
+                <h3 id="statFailed">0</h3>
+            </div>
+        </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+
+        <!-- recent students -->
+        <div class="card">
+            <div class="card-header">
+                <div class="left"><i class="fa-solid fa-clock-rotate-left"></i> Recent Students</div>
+                <a href="students.html" style="color:#f0a500; font-size:12px; text-decoration:none;">View All</a>
+            </div>
+            <div class="card-body" style="padding:0;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Dept</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- quick info panel -->
+        <div>
+            <!-- top performers -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="left"><i class="fa-solid fa-trophy"></i> Top Performers</div>
+                </div>
+                <div class="card-body" style="padding:0;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Dept</th>
+                                <th>Marks</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- quick actions -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="left"><i class="fa-solid fa-bolt"></i> Quick Actions</div>
+                </div>
+                <div class="card-body" style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a href="add_student.html" class="btn btn-success"><i class="fa-solid fa-user-plus"></i> Add Student</a>
+                    <a href="students.html" class="btn btn-primary"><i class="fa-solid fa-list"></i> View All</a>
+                    <a href="reports.html" class="btn btn-info"><i class="fa-solid fa-chart-bar"></i> Reports</a>
+                    <button class="btn btn-warning" onclick="exportCSV()"><i class="fa-solid fa-file-export"></i> Export CSV</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- dept breakdown -->
+    <div class="card">
+        <div class="card-header">
+            <div class="left"><i class="fa-solid fa-building-columns"></i> Students by Department</div>
+        </div>
+        <div class="card-body" id="deptBars"></div>
+    </div>
+
+</div>
+
+<div class="footer">Student Management System &mdash; Mini Project</div>
+<div class="toast" id="toast"></div>
+
+<script src="main.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

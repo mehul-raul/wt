@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Student MS</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+        <a href="add_student.html"><i class="fa-solid fa-user-plus"></i> <span>Add Student</span></a>
+        <a href="students.html"><i class="fa-solid fa-users"></i> <span>Students</span></a>
+        <a href="reports.html" class="active"><i class="fa-solid fa-chart-bar"></i> <span>Reports</span></a>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+
+    <div class="page-heading">
+        <h2><i class="fa-solid fa-chart-bar"></i> Reports &amp; Statistics</h2>
+        <p>Summary and breakdown of all student data.</p>
+    </div>
+
+    <!-- summary stat boxes -->
+    <div class="stats-grid">
+        <div class="stat-box blue">
+            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-info"><p>Total Students</p><h3 id="rTotal">0</h3></div>
+        </div>
+        <div class="stat-box green">
+            <div class="stat-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+            <div class="stat-info"><p>Highest Marks</p><h3 id="rHighest">0</h3></div>
+        </div>
+        <div class="stat-box orange">
+            <div class="stat-icon"><i class="fa-solid fa-equals"></i></div>
+            <div class="stat-info"><p>Average Marks</p><h3 id="rAvg">0</h3></div>
+        </div>
+        <div class="stat-box red">
+            <div class="stat-icon"><i class="fa-solid fa-arrow-trend-down"></i></div>
+            <div class="stat-info"><p>Lowest Marks</p><h3 id="rLowest">0</h3></div>
+        </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+
+        <!-- grade distribution -->
+        <div class="card">
+            <div class="card-header">
+                <div class="left"><i class="fa-solid fa-medal"></i> Grade Distribution</div>
+            </div>
+            <div class="card-body" id="gradeBars"></div>
+        </div>
+
+        <!-- status breakdown -->
+        <div class="card">
+            <div class="card-header">
+                <div class="left"><i class="fa-solid fa-circle-half-stroke"></i> Status Breakdown</div>
+            </div>
+            <div class="card-body" id="statusBars"></div>
+        </div>
+
+        <!-- department breakdown -->
+        <div class="card">
+            <div class="card-header">
+                <div class="left"><i class="fa-solid fa-building-columns"></i> Students per Department</div>
+            </div>
+            <div class="card-body" id="deptBars"></div>
+        </div>
+
+        <!-- year breakdown -->
+        <div class="card">
+            <div class="card-header">
+                <div class="left"><i class="fa-solid fa-calendar-days"></i> Students per Year</div>
+            </div>
+            <div class="card-body" id="yearBars"></div>
+        </div>
+
+    </div>
+
+    <!-- top 5 students table -->
+    <div class="card">
+        <div class="card-header">
+            <div class="left"><i class="fa-solid fa-trophy"></i> Top 5 Students by Marks</div>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Year</th>
+                        <th>Marks</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="topTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- failed students table -->
+    <div class="card">
+        <div class="card-header" style="background:#dc3545;">
+            <div class="left"><i class="fa-solid fa-triangle-exclamation"></i> Failed Students (Marks &lt; 40)</div>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Year</th>
+                        <th>Marks</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="failTable"></tbody>
+            </table>
+            <div class="empty-msg" id="failEmpty" style="display:none;">
+                <i class="fa-solid fa-circle-check"></i>
+                No failed students!
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">Student Management System &mdash; Mini Project</div>
+<div class="toast" id="toast"></div>
+
+<script src="main.js"></script>
+<script src="reports.js"></script>
+</body>
+</html>

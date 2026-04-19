@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Student MS</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+        <a href="add_student.html"><i class="fa-solid fa-user-plus"></i> <span>Add Student</span></a>
+        <a href="students.html" class="active"><i class="fa-solid fa-users"></i> <span>Students</span></a>
+        <a href="reports.html"><i class="fa-solid fa-chart-bar"></i> <span>Reports</span></a>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+
+    <div class="page-heading">
+        <h2><i class="fa-solid fa-circle-user"></i> Student Profile</h2>
+        <p>Detailed information about the selected student.</p>
+    </div>
+
+    <!-- shown when student not found -->
+    <div id="notFound" style="display:none;">
+        <div class="card">
+            <div class="card-body" style="text-align:center;padding:40px;">
+                <i class="fa-solid fa-user-slash" style="font-size:40px;color:#ddd;display:block;margin-bottom:12px;"></i>
+                <p style="font-size:15px;color:#888;">Student not found.</p>
+                <a href="students.html" class="btn btn-primary" style="margin-top:14px;"><i class="fa-solid fa-arrow-left"></i> Back to Students</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- student profile content -->
+    <div id="profileContent" style="display:none;">
+
+        <div style="display:grid; grid-template-columns: 1fr 2fr; gap:20px;">
+
+            <!-- left: photo card -->
+            <div>
+                <div class="card">
+                    <div class="card-body" style="text-align:center;padding:28px 18px;">
+                        <!-- avatar circle with initials -->
+                        <div id="avatarCircle" style="
+                            width: 90px;
+                            height: 90px;
+                            border-radius: 50%;
+                            background: #1a3c5e;
+                            color: white;
+                            font-size: 32px;
+                            font-weight: bold;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            margin: 0 auto 14px;
+                        "></div>
+                        <h3 id="pName" style="font-size:17px;margin-bottom:4px;"></h3>
+                        <p id="pId" style="font-size:13px;color:#888;margin-bottom:8px;"></p>
+                        <div id="pStatus" style="margin-bottom:16px;"></div>
+                        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                            <button class="btn btn-warning btn-sm" onclick="openEditFromProfile()">
+                                <i class="fa-solid fa-pen"></i> Edit
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteFromProfile()">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- marks card -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="left"><i class="fa-solid fa-star"></i> Performance</div>
+                    </div>
+                    <div class="card-body" style="text-align:center;">
+                        <div style="font-size:48px;font-weight:bold;" id="pGradeBig"></div>
+                        <p style="font-size:13px;color:#888;" id="pGradeLabel"></p>
+                        <div style="margin-top:12px;">
+                            <div style="background:#eee;border-radius:4px;height:12px;overflow:hidden;">
+                                <div id="pMarksBar" style="height:100%;background:#1a3c5e;border-radius:4px;transition:width 0.5s;"></div>
+                            </div>
+                            <p style="font-size:12px;color:#888;margin-top:5px;" id="pMarksText"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- right: details -->
+            <div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="left"><i class="fa-solid fa-id-card"></i> Personal Details</div>
+                    </div>
+                    <div class="card-body" style="padding:0;">
+                        <table class="detail-table">
+                            <tr><td><i class="fa-solid fa-hashtag" style="color:#888;margin-right:6px;"></i>Student ID</td><td id="dId"></td></tr>
+                            <tr><td><i class="fa-solid fa-user" style="color:#888;margin-right:6px;"></i>Full Name</td><td id="dName"></td></tr>
+                            <tr><td><i class="fa-solid fa-envelope" style="color:#888;margin-right:6px;"></i>Email</td><td id="dEmail"></td></tr>
+                            <tr><td><i class="fa-solid fa-phone" style="color:#888;margin-right:6px;"></i>Phone</td><td id="dPhone"></td></tr>
+                            <tr><td><i class="fa-solid fa-cake-candles" style="color:#888;margin-right:6px;"></i>Date of Birth</td><td id="dDob"></td></tr>
+                            <tr><td><i class="fa-solid fa-location-dot" style="color:#888;margin-right:6px;"></i>Address</td><td id="dAddress"></td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="left"><i class="fa-solid fa-book"></i> Academic Details</div>
+                    </div>
+                    <div class="card-body" style="padding:0;">
+                        <table class="detail-table">
+                            <tr><td><i class="fa-solid fa-building-columns" style="color:#888;margin-right:6px;"></i>Department</td><td id="dDept"></td></tr>
+                            <tr><td><i class="fa-solid fa-calendar" style="color:#888;margin-right:6px;"></i>Year</td><td id="dYear"></td></tr>
+                            <tr><td><i class="fa-solid fa-percent" style="color:#888;margin-right:6px;"></i>Marks</td><td id="dMarks"></td></tr>
+                            <tr><td><i class="fa-solid fa-medal" style="color:#888;margin-right:6px;"></i>Grade</td><td id="dGrade"></td></tr>
+                            <tr><td><i class="fa-solid fa-circle-info" style="color:#888;margin-right:6px;"></i>Status</td><td id="dStatus"></td></tr>
+                            <tr><td><i class="fa-solid fa-calendar-plus" style="color:#888;margin-right:6px;"></i>Added On</td><td id="dAddedOn"></td></tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:10px;">
+                    <a href="students.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Back to Students</a>
+                    <button class="btn btn-warning" onclick="openEditFromProfile()"><i class="fa-solid fa-pen"></i> Edit Student</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- edit modal (same as students page) -->
+<div class="modal-overlay" id="editModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span><i class="fa-solid fa-user-pen"></i> Edit Student</span>
+            <button class="close-btn" onclick="closeEditModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="editId" />
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Student ID</label>
+                    <input type="text" id="editIdDisplay" readonly />
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="editName" />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="editEmail" />
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" id="editPhone" />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Department</label>
+                    <select id="editDept">
+                        <option>Computer Science</option>
+                        <option>Information Technology</option>
+                        <option>Electronics</option>
+                        <option>Mechanical</option>
+                        <option>Civil</option>
+                        <option>AI & Data Science</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Year</label>
+                    <select id="editYear">
+                        <option>FE</option><option>SE</option><option>TE</option><option>BE</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Marks</label>
+                    <input type="number" id="editMarks" min="0" max="100" />
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="editStatus">
+                        <option>Active</option><option>Inactive</option><option>Pending</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveEdit()"><i class="fa-solid fa-floppy-disk"></i> Update</button>
+        </div>
+    </div>
+</div>
+
+<div class="footer">Student Management System &mdash; Mini Project</div>
+<div class="toast" id="toast"></div>
+
+<script src="main.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>

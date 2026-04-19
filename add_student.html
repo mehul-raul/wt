@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student - Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Student MS</span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+        <a href="add_student.html" class="active"><i class="fa-solid fa-user-plus"></i> <span>Add Student</span></a>
+        <a href="students.html"><i class="fa-solid fa-users"></i> <span>Students</span></a>
+        <a href="reports.html"><i class="fa-solid fa-chart-bar"></i> <span>Reports</span></a>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+
+    <div class="page-heading">
+        <h2><i class="fa-solid fa-user-plus"></i> Add New Student</h2>
+        <p>Fill in the form below to add a new student record.</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 2fr 1fr; gap:20px;">
+
+        <!-- main form -->
+        <div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="left"><i class="fa-solid fa-id-card"></i> Personal Information</div>
+                </div>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Student ID <span class="req">*</span></label>
+                            <input type="text" id="sid" placeholder="e.g. STU009" />
+                        </div>
+                        <div class="form-group">
+                            <label>Full Name <span class="req">*</span></label>
+                            <input type="text" id="sname" placeholder="Enter full name" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email Address <span class="req">*</span></label>
+                            <input type="email" id="semail" placeholder="student@example.com" />
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="text" id="sphone" placeholder="10-digit number" maxlength="10" />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" id="sdob" />
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="saddress" placeholder="City / Address" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="left"><i class="fa-solid fa-book"></i> Academic Information</div>
+                </div>
+                <div class="card-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Department <span class="req">*</span></label>
+                            <select id="sdept">
+                                <option value="">-- Select Department --</option>
+                                <option>Computer Science</option>
+                                <option>Information Technology</option>
+                                <option>Electronics</option>
+                                <option>Mechanical</option>
+                                <option>Civil</option>
+                                <option>AI & Data Science</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Year</label>
+                            <select id="syear">
+                                <option value="">-- Select Year --</option>
+                                <option>FE</option>
+                                <option>SE</option>
+                                <option>TE</option>
+                                <option>BE</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Marks (out of 100)</label>
+                            <input type="number" id="smarks" placeholder="0 - 100" min="0" max="100" />
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="sstatus">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Pending">Pending</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- grade preview -->
+                    <div style="background:#f8f9fa;border-radius:4px;padding:10px 14px;font-size:13px;margin-top:4px;">
+                        <i class="fa-solid fa-star" style="color:#f0a500;"></i>
+                        Grade Preview: <strong id="gradePreview">--</strong>
+                        &nbsp;|&nbsp;
+                        <span id="gradeMsg" style="color:#888;">Enter marks to see grade.</span>
+                    </div>
+
+                    <div class="form-actions" style="margin-top:14px;">
+                        <button class="btn btn-success" onclick="submitForm()">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Student
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearForm()">
+                            <i class="fa-solid fa-rotate-left"></i> Clear Form
+                        </button>
+                        <a href="students.html" class="btn btn-light">
+                            <i class="fa-solid fa-list"></i> View All Students
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- side panel -->
+        <div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="left"><i class="fa-solid fa-circle-info"></i> Grade Info</div>
+                </div>
+                <div class="card-body">
+                    <table style="width:100%;font-size:13px;border-collapse:collapse;">
+                        <tr style="border-bottom:1px solid #eee;">
+                            <td style="padding:7px 4px;font-weight:bold;">Marks Range</td>
+                            <td style="padding:7px 4px;font-weight:bold;">Grade</td>
+                            <td style="padding:7px 4px;font-weight:bold;">Result</td>
+                        </tr>
+                        <tr style="border-bottom:1px solid #eee;">
+                            <td style="padding:7px 4px;">75 - 100</td>
+                            <td style="padding:7px 4px;" class="grade-A">A</td>
+                            <td style="padding:7px 4px;">Distinction</td>
+                        </tr>
+                        <tr style="border-bottom:1px solid #eee;">
+                            <td style="padding:7px 4px;">60 - 74</td>
+                            <td style="padding:7px 4px;" class="grade-B">B</td>
+                            <td style="padding:7px 4px;">First Class</td>
+                        </tr>
+                        <tr style="border-bottom:1px solid #eee;">
+                            <td style="padding:7px 4px;">40 - 59</td>
+                            <td style="padding:7px 4px;" class="grade-C">C</td>
+                            <td style="padding:7px 4px;">Pass</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:7px 4px;">0 - 39</td>
+                            <td style="padding:7px 4px;" class="grade-F">F</td>
+                            <td style="padding:7px 4px;">Fail</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="left"><i class="fa-solid fa-circle-info"></i> Instructions</div>
+                </div>
+                <div class="card-body" style="font-size:13px;color:#555;line-height:1.7;">
+                    <p><i class="fa-solid fa-asterisk" style="color:red;font-size:10px;"></i> Fields marked with * are required.</p>
+                    <br>
+                    <p>Student ID must be unique. You can use the auto-generated ID suggestion.</p>
+                    <br>
+                    <p>Marks should be between 0 and 100.</p>
+                    <br>
+                    <p>Data is stored locally and will persist after page reload.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="left"><i class="fa-solid fa-wand-magic-sparkles"></i> Auto ID</div>
+                </div>
+                <div class="card-body">
+                    <p style="font-size:13px;color:#555;margin-bottom:10px;">Click below to auto-fill the next Student ID.</p>
+                    <button class="btn btn-primary btn-sm" onclick="autoFillId()">
+                        <i class="fa-solid fa-rotate"></i> Generate ID
+                    </button>
+                    <span id="autoIdInfo" style="font-size:12px;color:#888;margin-left:8px;"></span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="footer">Student Management System &mdash; Mini Project</div>
+<div class="toast" id="toast"></div>
+
+<script src="main.js"></script>
+<script src="add_student.js"></script>
+</body>
+</html>
